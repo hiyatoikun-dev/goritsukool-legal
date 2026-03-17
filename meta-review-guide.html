@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta審査申請ガイド — ゴリツクール</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --accent: #00e5a0;
+      --accent2: #7c6fff;
+      --text: #e8e8e8;
+      --muted: #888;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 2rem 1.5rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .logo { font-family: var(--font-mono); font-size: 1.1rem; color: var(--accent); letter-spacing: 0.08em; }
+    .tagline { font-size: 0.75rem; color: var(--muted); }
+    main { max-width: 820px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    h1 { font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 3rem; }
+
+    /* Permission cards */
+    .perm-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+    }
+    .perm-name {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+    }
+    .copy-block {
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1rem 1.2rem;
+      margin: 0.8rem 0;
+      position: relative;
+    }
+    .copy-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .copy-text {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #d0d0d0;
+      white-space: pre-wrap;
+    }
+    button.copy-btn {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      padding: 0.3em 0.7em;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    button.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    button.copy-btn.copied { border-color: var(--accent); color: var(--accent); }
+
+    /* Steps */
+    .step-list { counter-reset: step; list-style: none; padding: 0; }
+    .step-list li {
+      counter-increment: step;
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+    }
+    .step-list li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      min-width: 2rem;
+      padding-top: 0.15rem;
+    }
+    h2 {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 2.5rem 0 1rem;
+    }
+    .note {
+      background: rgba(124, 111, 255, 0.08);
+      border: 1px solid rgba(124, 111, 255, 0.25);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      font-size: 0.83rem;
+      color: #b8b0ff;
+      margin: 1.5rem 0;
+    }
+    .note strong { color: var(--accent2); }
+    footer {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="logo">ゴリツクール</span>
+  <span class="tagline">Meta App Review Guide</span>
+</header>
+
+<main>
+  <h1>Meta審査申請ガイド</h1>
+  <p class="subtitle">Threads API 本番公開に必要な英語説明文・申請手順まとめ</p>
+
+  <h2>申請が必要なパーミッション</h2>
+
+  <!-- threads_basic -->
+  <div class="perm-block">
+    <div class="perm-name">threads_basic</div>
+    <div class="copy-block">
+      <div class="copy-label">Detailed Description (英語・そのままコピー可)</div>
+      <button class="copy-btn" onclick="copyText(this)">COPY</button>
+      <div class="copy-text">Goritsukool is a personal post scheduling tool for Threads. The app uses the threads_basic permission to authenticate individual users and retrieve their Threads profile information (user ID and username). This is required to identify the authenticated user and associate scheduled posts with the correct Threads account. No other users' data is accessed. The data is used solely for scheduling and publishing posts on behalf of the authenticated user.</div>
+    </div>
+  </div>
+
+  <!-- threads_content_publish -->
+  <div class="perm-block">
+    <div class="perm-name">threads_content_publish</div>
+    <div class="copy-block">
+      <div class="copy-label">Detailed Description (英語・そのままコピー可)</div>
+      <button class="copy-btn" onclick="copyText(this)">COPY</button>
+      <div class="copy-text">Goritsukool uses the threads_content_publish permission to publish scheduled posts to Threads on behalf of the authenticated user. Users compose posts within the app, set a desired publication date and time, and the app automatically publishes the content at the scheduled time using the Threads API. The app only publishes content explicitly created and scheduled by the authenticated user. No content is published without the user's direct input and confirmation. This feature helps individual Threads users manage their posting schedule more efficiently.</div>
+    </div>
+  </div>
+
+  <h2>App Description（アプリ説明文）</h2>
+  <div class="copy-block">
+    <div class="copy-label">Meta Developer Dashboard → App Description</div>
+    <button class="copy-btn" onclick="copyText(this)">COPY</button>
+    <div class="copy-text">Goritsukool is a Threads post scheduling app for individual users. It allows users to compose Threads posts in advance and schedule them for automatic publication at a specified date and time. The app connects to the user's Threads account via OAuth, stores draft posts and schedule data securely, and publishes them automatically using the Threads API at the designated time. Goritsukool is designed for personal use to help individuals manage their Threads content calendar efficiently.</div>
+  </div>
+
+  <h2>How to Test（テスト手順）</h2>
+  <p style="font-size:0.85rem; color: var(--muted); margin-bottom: 1rem;">Metaのレビュアーが動作確認するための手順書です。デモ動画の台本としても使えます。</p>
+  <div class="copy-block">
+    <div class="copy-label">Step-by-Step Instructions for Reviewers</div>
+    <button class="copy-btn" onclick="copyText(this)">COPY</button>
+    <div class="copy-text">1. Open the Goritsukool app and click "Connect with Threads."
+2. You will be redirected to the Threads OAuth login page. Log in with your Threads account and grant the requested permissions (threads_basic and threads_content_publish).
+3. After successful authentication, you will be returned to the app dashboard.
+4. Click "New Post" to compose a new Threads post. Enter the text content in the provided text field.
+5. Select a scheduled date and time using the date/time picker.
+6. Click "Schedule Post." The post will appear in the "Scheduled Posts" list.
+7. At the scheduled time, the app will automatically publish the post to your Threads account using the threads_content_publish permission.
+8. You can verify the published post by checking your Threads profile.</div>
+  </div>
+
+  <h2>GitHub Pages セットアップ手順</h2>
+  <ol class="step-list">
+    <li>GitHubで新しいリポジトリを作成（例：<code>goritsukool-legal</code>）</li>
+    <li>ダウンロードした <code>privacy-policy.html</code> と <code>terms-of-service.html</code> をリポジトリにアップロード</li>
+    <li>Settings → Pages → Source を「main branch / root」に設定</li>
+    <li>数分後、以下のURLでアクセス可能になります：<br>
+      <code>https://[username].github.io/goritsukool-legal/privacy-policy.html</code><br>
+      <code>https://[username].github.io/goritsukool-legal/terms-of-service.html</code>
+    </li>
+    <li>このURLをMeta審査申請フォームの「Privacy Policy URL」欄に入力</li>
+  </ol>
+
+  <div class="note">
+    <strong>📋 申請チェックリスト</strong><br><br>
+    ☐ Privacy Policy URL（GitHub Pages）<br>
+    ☐ Terms of Service URL（GitHub Pages）<br>
+    ☐ App Description（上記コピー）<br>
+    ☐ threads_basic — Detailed Description（上記コピー）<br>
+    ☐ threads_content_publish — Detailed Description（上記コピー）<br>
+    ☐ デモ動画（上記 How to Test の手順で録画）<br>
+    ☐ アプリアイコン（1024×1024px）
+  </div>
+
+</main>
+
+<footer>
+  © 2025 mandmotrading / Yoshiaki Kadota — ゴリツクール
+</footer>
+
+<script>
+  function copyText(btn) {
+    const text = btn.nextElementSibling.textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'COPIED';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'COPY'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
